@@ -151,6 +151,89 @@ class CSVReaderTest {
     }
 
     @Test
-    void next() {
+    void readingMapData() throws IOException {
+        String file_path = data_dir_path + "admin_units_2026.csv";
+
+        CSVReader reader = new CSVReader(file_path,",",true);
+
+        // print the headers
+        for (String label: reader.columnLabels) {
+            System.out.printf(Locale.US,"%s ",label);
+        }
+        System.out.print("\n");
+
+        int i = 0;
+
+        while (i < 100 && reader.next()) {
+
+// Index 0 - id
+            try {
+                System.out.printf(Locale.US, "%s, ",  reader.getInt(0));
+            } catch (Exception e) {
+                System.out.print(", ");
+            }
+
+// Index 1 - parent
+            try {
+                System.out.printf(Locale.US, "%s, ",  reader.getInt(1));
+            } catch (Exception e) {
+                System.out.print(", ");
+            }
+
+// Index 2 - name
+            try {
+                System.out.printf(Locale.US, "%s, ",  reader.get(2));
+            } catch (Exception e) {
+                System.out.print(", ");
+            }
+
+// Index 3 - admin_level
+            try {
+                System.out.printf(Locale.US, "%s, ",  reader.get(3));
+            } catch (Exception e) {
+                System.out.print(", ");
+            }
+
+// Index 4 - population
+            try {
+                System.out.printf(Locale.US, "%s, ",  reader.getDouble(4));
+            } catch (Exception e) {
+                System.out.print(", ");
+            }
+
+// Index 5 - area
+            try {
+                System.out.printf(Locale.US, "%s, ",  reader.getDouble(5));
+            } catch (Exception e) {
+                System.out.print(", ");
+            }
+
+// Index 6 - density
+            try {
+                System.out.printf(Locale.US, "%s, ",  reader.getDouble(6));
+            } catch (Exception e) {
+                System.out.print(", ");
+            }
+
+// Index 7 - points
+
+            int j = 0;
+
+            while (j < 10) {
+
+                try {
+                    System.out.printf(Locale.US, "%s, ",  reader.getDouble(7 + j));
+                } catch (Exception e) {
+                    System.out.print(", ");
+                }
+
+                j++;
+            }
+
+
+            System.out.print(" \n");
+            i++;
+        }
+
     }
 }
