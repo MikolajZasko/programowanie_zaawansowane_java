@@ -23,4 +23,8 @@ class AdminUnitListTest {
 
         adminUnitList.list(System.out);
     }
+
+    //
+    // left to do - from "Brakujące wartości"
+    //
 }
