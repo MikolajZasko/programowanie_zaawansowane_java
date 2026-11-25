@@ -173,4 +173,36 @@ public class AdminUnitList {
 
         return ret;
     }
+
+    /**
+     * Zwraca listę jednostek sąsiadujących z jendostką unit na tym samym poziomie hierarchii admin_level.
+     * Czyli sąsiadami wojweództw są województwa, powiatów - powiaty, gmin - gminy, miejscowości - inne miejscowości
+     * @param unit - jednostka, której sąsiedzi mają być wyznaczeni
+     * @param maxdistance - parametr stosowany wyłącznie dla miejscowości, maksymalny promień odległości od środka unit,
+     *                    w którym mają sie znaleźć punkty środkowe BoundingBox sąsiadów
+     * @return lista wypełniona sąsiadami
+     */
+    AdminUnitList getNeighbors(AdminUnit unit, double maxdistance){
+        List<AdminUnit> neighbours = new ArrayList<>();
+
+        for (AdminUnit current_unit : units) {
+            if (current_unit.adminLevel != unit.adminLevel) {
+                continue;
+            }
+
+            // check if bbox'es intersect
+            // and check the dist only for cities)
+            if (unit.adminLevel == 8) {
+                if (unit.bbox.intersects(current_unit.bbox) && unit.bbox.distanceTo(current_unit.bbox) <= maxdistance){
+                    neighbours.add(current_unit);
+                }
+            } else {
+                if (unit.bbox.intersects(current_unit.bbox)){
+                    neighbours.add(current_unit);
+                }
+            }
+        }
+
+        return new AdminUnitList(neighbours);
+    }
 }

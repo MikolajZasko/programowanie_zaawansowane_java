@@ -1,5 +1,8 @@
 package lab6;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class AdminUnit {
     String name;
     int adminLevel;
