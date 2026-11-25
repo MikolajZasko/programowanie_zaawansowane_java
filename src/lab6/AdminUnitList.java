@@ -186,17 +186,18 @@ public class AdminUnitList {
         List<AdminUnit> neighbours = new ArrayList<>();
 
         for (AdminUnit current_unit : units) {
-            if (current_unit.adminLevel != unit.adminLevel) {
+            if (current_unit == unit || current_unit.adminLevel != unit.adminLevel) {
                 continue;
             }
 
-            // check if bbox'es intersect
-            // and check the dist only for cities)
+            // check the dist (only for cities)
             if (unit.adminLevel == 8) {
-                if (unit.bbox.intersects(current_unit.bbox) && unit.bbox.distanceTo(current_unit.bbox) <= maxdistance){
+                if (unit.bbox.distanceTo(current_unit.bbox) <= maxdistance){
                     neighbours.add(current_unit);
                 }
-            } else {
+            }
+            // check if bbox'es intersect
+            else {
                 if (unit.bbox.intersects(current_unit.bbox)){
                     neighbours.add(current_unit);
                 }
