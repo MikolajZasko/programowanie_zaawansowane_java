@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.util.*;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 public class AdminUnitList {
     List<AdminUnit> units = new ArrayList<>();
@@ -332,6 +333,31 @@ public class AdminUnitList {
                 }
             }
         }
+        return result;
+    }
+
+    /**
+     * Zwraca co najwyżej limit elementów spełniających pred począwszy od offset
+     * Offest jest obliczany po przefiltrowaniu
+     * @param pred - predykat
+     * @param - od którego elementu
+     * @param limit - maksymalna liczba elementów
+     * @return nową listę
+     */
+    AdminUnitList filter(Predicate<AdminUnit> pred, int offset, int limit){
+
+        AdminUnitList result = new AdminUnitList();
+        if (limit <= 0 || offset < 0) {
+            return result;
+        }
+
+        result.units = units.stream()
+                .filter(pred)
+                .skip(offset)
+                .limit(limit)
+                .collect(Collectors.toCollection(ArrayList::new));
+
+
         return result;
     }
 }

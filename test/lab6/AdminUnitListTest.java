@@ -99,6 +99,26 @@ class AdminUnitListTest {
         ).sortInplaceByName().list(out);
     }
 
+    @Test
+    void filterMethod_5() {
+
+        // String file_path = data_dir_path + "admin_units_2026.csv";
+        String file_path = "admin_units_2026.csv";
+
+        AdminUnitList adminUnitList = new AdminUnitList();
+
+        try {
+            adminUnitList.read(file_path);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        adminUnitList.filter(a -> {
+                    return a != null && a.parent != null && a.parent.name != null && a.parent.name.startsWith("województwo małopolskie");
+                }, 1, 2
+        ).sortInplaceByName().list(out);
+    }
+
     //
     // left to do - from "Brakujące wartości"
     //
