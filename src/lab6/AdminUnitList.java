@@ -275,4 +275,19 @@ public class AdminUnitList {
 
         return this;
     }
+
+    AdminUnitList sortInplace(Comparator<AdminUnit> cmp){
+        units.sort(cmp);
+        return this;
+    }
+
+    AdminUnitList sort(Comparator<AdminUnit> cmp){
+        // Tworzy wyjściową listę
+        AdminUnitList result = new AdminUnitList(units);
+        // Kopiuje wszystkie jednostki
+        // woła sortInPlace
+        result.sortInplace(cmp);
+
+        return result;
+    }
 }
