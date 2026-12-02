@@ -206,4 +206,29 @@ public class AdminUnitList {
 
         return new AdminUnitList(neighbours);
     }
+
+    /**
+     * Sortuje daną listę jednostek (in place = w miejscu)
+     * @return this
+     */
+    AdminUnitList sortInplaceByName() {
+
+        class Sorter implements Comparator<AdminUnit> {
+            @Override
+            public int compare(AdminUnit o1, AdminUnit o2) {
+                return o1.name.compareTo(o2.name);
+            }
+
+            // @Override
+            // public boolean equals(Object obj) {
+            //     return false;
+            // }
+        }
+
+        Sorter s = new Sorter();
+        units.sort(s);
+
+        return this;
+
+    }
 }
