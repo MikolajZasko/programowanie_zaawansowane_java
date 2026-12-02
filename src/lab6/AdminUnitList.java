@@ -255,4 +255,24 @@ public class AdminUnitList {
 
         return this;
     }
+
+    /**
+     * Sortuje daną listę jednostek (in place = w miejscu)
+     * @return this
+     */
+    AdminUnitList sortInplaceByPopulation(){
+
+        Comparator<AdminUnit> comparator = (o1, o2) -> {
+            if (o1.population > o2.population) {
+                return -1;
+            } else if (o1.population == o2.population) {
+                return 0;
+            }
+            return 1;
+        };
+
+        units.sort(comparator);
+
+        return this;
+    }
 }
