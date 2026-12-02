@@ -309,4 +309,29 @@ public class AdminUnitList {
 
         return result;
     }
+
+    /**
+     * Zwraca co najwyżej limit elementów spełniających pred
+     * @param pred - predykat
+     * @param limit - maksymalna liczba elementów
+     * @return nową listę
+     */
+    AdminUnitList filter(Predicate<AdminUnit> pred, int limit) {
+        AdminUnitList result = new AdminUnitList();
+        if (limit <= 0) {
+            return result;
+        }
+
+        int amount = 0;
+        for (AdminUnit unit : units) {
+            if (pred.test(unit)) {
+                result.units.add(unit);
+                amount++;
+                if (amount >= limit) {
+                    break;
+                }
+            }
+        }
+        return result;
+    }
 }
