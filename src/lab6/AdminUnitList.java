@@ -3,6 +3,7 @@ package lab6;
 import java.io.IOException;
 import java.io.PrintStream;
 import java.util.*;
+import java.util.function.Predicate;
 
 public class AdminUnitList {
     List<AdminUnit> units = new ArrayList<>();
@@ -287,6 +288,24 @@ public class AdminUnitList {
         // Kopiuje wszystkie jednostki
         // woła sortInPlace
         result.sortInplace(cmp);
+
+        return result;
+    }
+
+    /**
+     *
+     * @param pred referencja do interfejsu Predicate
+     * @return nową listę, na której pozostawiono tylko te jednostki,
+     * dla których metoda test() zwraca true
+     */
+    AdminUnitList filter(Predicate<AdminUnit> pred){
+        AdminUnitList result = new AdminUnitList();
+
+        units.forEach(adminUnit -> {
+            if (pred.test(adminUnit)) {
+                result.units.add(adminUnit);
+            }
+        });
 
         return result;
     }
