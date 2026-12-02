@@ -225,10 +225,34 @@ public class AdminUnitList {
             // }
         }
 
-        Sorter s = new Sorter();
-        units.sort(s);
+        Sorter sorter = new Sorter();
+        units.sort(sorter);
 
         return this;
 
+    }
+
+    /**
+     * Sortuje daną listę jednostek (in place = w miejscu)
+     * @return this
+     */
+    AdminUnitList sortInplaceByArea(){
+
+        Comparator<AdminUnit> comparator = new Comparator<AdminUnit>(){
+            @Override
+            public int compare(AdminUnit o1, AdminUnit o2) {
+                if (o1.area > o2.area) {
+                    return -1;
+                }
+                else if (o1.area == o2.area) {
+                    return 0;
+                }
+                return 1;
+            }
+        };
+
+        units.sort(comparator);
+
+        return this;
     }
 }
