@@ -10,13 +10,27 @@ import java.util.Stack;
 public class Scene {
     List<Line2D> lines = new ArrayList<>();
     List<Color> colors = new ArrayList<>();
+    
+    // flags for get bounds
+    boolean bounds_changed = true;
+    Rectangle2D bounds;
 
     void addLine(double x1, double y1, double x2, double y2) {
         // dodaj Line2D.Double
+        lines.add(new Line2D.Double(x1,y1,x2,y2));
+        
+        bounds_changed = true;
     }
 
     Rectangle2D getBounds(){
         // oblicz sumę (unię) wszystkich bbox dla linii
+        
+        if (!bounds_changed) {
+            return bounds;
+        }
+
+        // finished here ????!!!
+        lines.getLast().getBounds2D()
         return bounds;
     }
 

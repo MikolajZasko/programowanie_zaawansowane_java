@@ -1,9 +1,12 @@
 package lab7;
 
 import javax.swing.*;
+import java.io.FileNotFoundException;
+import java.io.PrintStream;
+import java.io.UnsupportedEncodingException;
 
 public class main {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFoundException, UnsupportedEncodingException {
         // write your code here
         JFrame frame = new JFrame("Grafika");
 
