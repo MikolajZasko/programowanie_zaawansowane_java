@@ -6,8 +6,11 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
+import java.awt.image.BufferedImage;
 import java.io.File;
+import java.io.IOException;
 import java.net.URI;
+import javax.imageio.ImageIO;
 
 
 public class DrawPanel extends JPanel {
@@ -26,9 +29,14 @@ public class DrawPanel extends JPanel {
         String bg = ls.getBackgroundUrl();
         if (bg != null && !bg.isEmpty()) {
             try {
-                img = Toolkit.getDefaultToolkit().getImage(
-                        bg.contains("://") ? URI.create(bg).toURL() : new File(bg).toURI().toURL());
-                hasBackground = true;
+                if (!bg.contains("://") && !new File(bg).exists()) {
+                    // Toolkit.getImage nie zgłasza błędu dla nieistniejącego pliku, więc sprawdzamy sami
+                    System.err.println("Brak pliku tła: " + new File(bg).getAbsolutePath());
+                } else {
+                    img = Toolkit.getDefaultToolkit().getImage(
+                            bg.contains("://") ? URI.create(bg).toURL() : new File(bg).toURI().toURL());
+                    hasBackground = true;
+                }
             } catch (Exception e) {
                 System.err.println("Nie udało się wczytać tła: " + bg);
             }
@@ -95,5 +103,19 @@ public class DrawPanel extends JPanel {
             i++;
             g2.draw(line);
         }
+    }
+
+    /**
+     * Zapisuje aktualny obraz panelu (razem z tłem) do pliku.
+     * Format wybierany po rozszerzeniu: .jpg/.jpeg lub (domyślnie) .png
+     */
+    public void saveImage(File file) throws IOException {
+        BufferedImage image = new BufferedImage(getWidth(), getHeight(), BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2 = image.createGraphics();
+        paint(g2);
+        g2.dispose();
+        String name = file.getName().toLowerCase();
+        String format = (name.endsWith(".jpg") || name.endsWith(".jpeg")) ? "jpg" : "png";
+        ImageIO.write(image, format, file);
     }
 }
