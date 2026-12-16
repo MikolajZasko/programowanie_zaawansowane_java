@@ -1,0 +1,15 @@
+{
+  "name": "Fractal plant",
+  "axiom": "X",
+  "rules": {
+    "F": "FF",
+    "X": "F+[[X]-X]-F[-FX]+X"
+  },
+  "stepLength": 5.0,
+  "angleIncrement": 25.0,
+  "iterations": 5,
+  "allLetterForward": false,
+  "colors": {
+    "F": "#4CAF50"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Christmas tree",
+  "axiom": "A",
+  "rules": {
+    "A": "T[+B][-B]A",
+    "B": "C",
+    "C": "GB"
+  },
+  "stepLength": 5.0,
+  "angleIncrement": 80.0,
+  "iterations": 24,
+  "allLetterForward": true,
+  "colors": {
+    "A": "yellow",
+    "B": "#2eb85c",
+    "C": "#2eb85c",
+    "T": "brown",
+    "G": "#2eb85c"
+  },
+  "backgroundUrl": "sky.png"
+}

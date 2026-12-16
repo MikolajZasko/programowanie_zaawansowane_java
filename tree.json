@@ -1,0 +1,18 @@
+{
+  "name": "Tree",
+  "axiom": "X",
+  "rules": {
+    "F": "FF",
+    "X": "F[+XL][-XL]FX"
+  },
+  "stepLength": 5.0,
+  "angleIncrement": 25.0,
+  "iterations": 6,
+  "allLetterForward": true,
+  "colors": {
+    "F": "brown",
+    "X": "brown",
+    "L": "#3cb043"
+  },
+  "backgroundUrl": "sky.png"
+}

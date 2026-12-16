@@ -1,0 +1,15 @@
+{
+  "name": "Dragon curve",
+  "axiom": "FX",
+  "rules": {
+    "X": "X+YF+",
+    "Y": "-FX-Y"
+  },
+  "stepLength": 5.0,
+  "angleIncrement": 90.0,
+  "iterations": 11,
+  "allLetterForward": false,
+  "colors": {
+    "F": "orange"
+  }
+}

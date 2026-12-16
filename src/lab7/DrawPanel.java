@@ -6,6 +6,8 @@ import java.awt.geom.AffineTransform;
 import java.awt.geom.Rectangle2D;
 import java.awt.geom.Line2D;
 import java.awt.geom.Rectangle2D;
+import java.io.File;
+import java.net.URI;
 
 
 public class DrawPanel extends JPanel {
@@ -13,12 +15,24 @@ public class DrawPanel extends JPanel {
     Image img = Toolkit.getDefaultToolkit().getImage("bird.png");
     Scene scene = new Scene();
     LSystem ls;
+    boolean hasBackground = false;
 
     public DrawPanel(LSystem ls) {
         this.ls = ls;
 
         setBackground(Color.BLACK);
         // możesz też ustawić bitmapę jako tło
+        // bitmapa ładowana jest raz, tutaj (nie w paintComponent)
+        String bg = ls.getBackgroundUrl();
+        if (bg != null && !bg.isEmpty()) {
+            try {
+                img = Toolkit.getDefaultToolkit().getImage(
+                        bg.contains("://") ? URI.create(bg).toURL() : new File(bg).toURI().toURL());
+                hasBackground = true;
+            } catch (Exception e) {
+                System.err.println("Nie udało się wczytać tła: " + bg);
+            }
+        }
     }
 
     @Override
@@ -27,9 +41,13 @@ public class DrawPanel extends JPanel {
 
         Graphics2D g2 = (Graphics2D) g;
 
+        if (hasBackground) {
+            g2.drawImage(img, 0, 0, getWidth(), getHeight(), this);
+        }
+
         if (scene.lines.isEmpty()) {
             String commands = ls.rewrite();
-            scene.render(commands, ls.getStepLength(), ls.getAngleIncrement(), ls.isAllLetterForward());
+            scene.render(commands, ls.getStepLength(), ls.getAngleIncrement(), ls.isAllLetterForward(), ls.getSymbolColors());
             System.out.printf("Wygenerowaneo %d linii", scene.lines.size());
         }
 
@@ -64,8 +82,6 @@ public class DrawPanel extends JPanel {
 
         // Rysowanie
         // zmieniaj kolory i rysuj linie
-        // Move the scene center to (0, 0)
-        g2.translate(-bounds.getCenterX(), -bounds.getCenterY());
 
         // Drawing: keep the line thickness constant on screen (compensate for scale)
         g2.setStroke(new BasicStroke((float) (1.0 / scale)));
@@ -73,7 +89,10 @@ public class DrawPanel extends JPanel {
         Color[] palette = {Color.GREEN, Color.YELLOW, Color.ORANGE, Color.CYAN};
         int i = 0;
         for (Line2D line : scene.lines) {
-            g2.setColor(palette[i++ % palette.length]);
+            // kolor przypisany symbolowi, a jeśli go nie ma - kolejny kolor z palety
+            Color symbolColor = scene.colors.get(i);
+            g2.setColor(symbolColor != null ? symbolColor : palette[i % palette.length]);
+            i++;
             g2.draw(line);
         }
     }
